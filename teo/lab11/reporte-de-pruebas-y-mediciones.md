@@ -25,6 +25,10 @@ Se registraron 45 pares válidos, 15 por tamaño y cuatro trabajadores. Hubo equ
 
 Las dos medianas de los lotes de 16 y 4 096 fueron menores en modo secuencial. En el lote de 131 072, la mediana paralela fue 0,2159 ms menor (2,5 % respecto de la mediana más alta). Los rangos para ese lote fueron 8,1659–9,4767 ms en el modo secuencial y 6,9115–11,1083 ms en el paralelo. La diferencia de medianas describe esta serie y puede cambiar al repetirla. Crear y sincronizar tareas pesa más al dividir un cálculo breve. Los tiempos se conservan en nanosegundos en los CSV originales para evitar pérdidas de precisión.
 
+## Repetición independiente
+
+Una segunda serie con el mismo binario comprobó otros 45 pares equivalentes. El modo secuencial volvió a tener menor mediana en los dos lotes pequeños. Para 131 072 escenarios, la mediana secuencial fue 8,6424 ms y la paralela 8,8336 ms. El orden se invirtió respecto de la primera serie. Las dos ejecuciones sustentan la ventaja secuencial en lotes pequeños y muestran que la pequeña diferencia observada en el lote mayor varía entre series. Los datos originales de la segunda serie se conservan en evidencias/repeticion/. La tabla anterior corresponde a la primera serie de la versión etiquetada.
+
 ## Evaluación manual y aplicación
 
 La clave y las tarjetas equivalentes se fijaron antes de medir. El registro de participantes tiene cero filas observadas. [FALTA AGREGAR tiempos de la evaluación manual]. [FALTA AGREGAR respuestas cronometradas manuales y con la aplicación]. La exactitud técnica de los casos se verificó con Qt Test. Los indicadores de desempeño humano permanecen sin estimar.

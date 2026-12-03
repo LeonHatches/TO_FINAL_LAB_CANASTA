@@ -19,7 +19,7 @@ El proyecto usa una sola aplicación C++20, Qt 6 Widgets y CMake. Los datos corr
 - [Reporte de pruebas y mediciones](teo/lab11/reporte-de-pruebas-y-mediciones.md), [matriz final](teo/lab11/trazabilidad-final.md), [diseño y calidad](teo/lab11/diseno-y-calidad.md), [UML](teo/lab11/uml.mmd) y [MVC](teo/lab11/mvc.mmd).
 - [Presentación](teo/lab11/Presentacion_Lab11.pdf), [demostración reproducible](teo/lab11/Demo_reproducible.md) y [guion de videos](teo/lab11/Guion_videos.md).
 - [Bitácora](teo/lab11/bitacora.md), [datos](teo/lab11/datos/) y [evidencias](teo/lab11/evidencias/), con **4 de 4 suites CTest** aprobadas, salidas Qt Test y seis capturas.
-- [Muestras de lotes](teo/lab11/evidencias/lotes-muestras.csv), [medianas](teo/lab11/evidencias/lotes-resumen.csv) y [script CMake](cmake/MedirLotes.cmake). Se comprobaron resultados equivalentes en 45 de 45 pares, con 15 repeticiones por cada tamaño.
+- [Muestras de lotes](teo/lab11/evidencias/lotes-muestras.csv), [medianas](teo/lab11/evidencias/lotes-resumen.csv) y [script CMake](cmake/MedirLotes.cmake). Se comprobaron resultados equivalentes en 45 de 45 pares de la serie inicial y en 45 de 45 pares de la [repetición](teo/lab11/evidencias/repeticion/), con 15 repeticiones por tamaño y serie. El orden de las medianas del lote mayor cambió al repetir la medición.
 - **Copia local de Windows** en `build/CanastasSolidarias/canastas.exe`. Se verificó el arranque con las DLL contiguas y el PATH del sistema. `build/` contiene productos de compilación y se ignora en Git. El SHA-256 de esa copia es `F6285CD76A63A52841F6BA5DAFACA8EE954D9457067F25BC47E6377F0572F738`.
 
 ## Evidencia y datos pendientes

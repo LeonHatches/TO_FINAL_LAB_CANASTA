@@ -4,6 +4,8 @@ Etiqueta anotada: `lab11-v1.0.0`. SHA evaluado: `ac7c638d46f1128c12fef5818c613c6
 
 Las ramas parten del cierre del Lab 10 en a5aae39e99df9cd13da74c6c895c216c384b1db5. El campo autor identifica el bloque asignado. LeonHatches preparó y registró estos cambios en la sesión. Los commits se registraron con la fecha local y un solo autor.
 
+La segunda serie se ejecutó el 3 de diciembre de 2026 a las 09:07, hora local, con el binario compilado del SHA evaluado. Se incorpora como verificación posterior a la etiqueta.
+
 | SHA | Fecha local | Autor asignado | Cambio |
 |---|---|---|---|
 | `200035b67ff2817b0bfd96ed94fff8b970bccc0b` | 2026-12-03 | LeonHatches <jhatches@unsa.edu.pe> | feat(lab11): integra plantilla Builder e inventario CSV con Adapter |
