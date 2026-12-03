@@ -1,0 +1,8 @@
+********* Start testing of BatchTest *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 16.2.0), windows 11
+PASS   : BatchTest::initTestCase()
+PASS   : BatchTest::equalResultsAndOrder()
+PASS   : BatchTest::boundarySizes()
+PASS   : BatchTest::cleanupTestCase()
+Totals: 4 passed, 0 failed, 0 skipped, 0 blacklisted, 29ms
+********* Finished testing of BatchTest *********

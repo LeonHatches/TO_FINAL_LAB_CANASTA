@@ -1,0 +1,11 @@
+********* Start testing of ModelTest *********
+Config: Using QtTest library 6.12.1, Qt 6.12.1 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 16.2.0), windows 11
+PASS   : ModelTest::initTestCase()
+PASS   : ModelTest::demo()
+PASS   : ModelTest::zeroAndTie()
+PASS   : ModelTest::goalStates()
+PASS   : ModelTest::templateBuilder()
+PASS   : ModelTest::invalidAndBounds()
+PASS   : ModelTest::cleanupTestCase()
+Totals: 7 passed, 0 failed, 0 skipped, 0 blacklisted, 28ms
+********* Finished testing of ModelTest *********

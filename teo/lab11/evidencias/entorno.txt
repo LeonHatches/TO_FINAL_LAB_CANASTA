@@ -1,0 +1,8 @@
+Fecha local: 2026-12-03T08:53:32.4227519-05:00
+cmake version 4.5.1
+Ninja 1.13.2
+g++.exe (Rev13, Built by MSYS2 project) 15.2.0
+Qt 6.12.1
+Microsoft Windows NT 10.0.26300.0
+CPU: 12th Gen Intel(R) Core(TM) i5-12500H
+Procesadores lógicos: 16

@@ -1,0 +1,4 @@
+escenarios,repeticiones,hilos,mediana_secuencial_ns,mediana_paralela_ns,razon_sec_par,equivalentes
+16,15,4,1400,2813600,0.0005,1
+4096,15,4,250200,3198100,0.0782,1
+131072,15,4,8641200,8425300,1.0256,1

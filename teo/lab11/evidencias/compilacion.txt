@@ -1,0 +1,20 @@
+[1/31] Automatic MOC for target canastas_model
+[2/29] Automatic MOC for target canastas_ui
+[3/27] Automatic MOC for target test_csv
+[4/25] Automatic MOC for target canastas_batch
+[5/25] Building CXX object CMakeFiles/canastas_batch.dir/canastas_batch_autogen/mocs_compilation.cpp.obj
+[6/25] Automatic MOC for target canastas
+[7/23] Automatic MOC for target test_window
+[8/21] Automatic MOC for target test_model
+[9/20] Building CXX object CMakeFiles/canastas_batch.dir/src/batch.cpp.obj
+[10/20] Linking CXX static library libcanastas_batch.a
+[11/20] Automatic MOC for target canastas_bench
+[12/20] Building CXX object CMakeFiles/canastas_bench.dir/canastas_bench_autogen/mocs_compilation.cpp.obj
+[13/20] Automatic MOC for target test_batch
+[14/20] Building CXX object CMakeFiles/test_batch.dir/test_batch_autogen/mocs_compilation.cpp.obj
+[15/20] Building CXX object CMakeFiles/test_model.dir/tests/test_model.cpp.obj
+[16/20] Building CXX object CMakeFiles/canastas_bench.dir/src/benchmark.cpp.obj
+[17/20] Linking CXX executable test_model.exe
+[18/20] Linking CXX executable canastas_bench.exe
+[19/20] Building CXX object CMakeFiles/test_batch.dir/tests/test_batch.cpp.obj
+[20/20] Linking CXX executable test_batch.exe
