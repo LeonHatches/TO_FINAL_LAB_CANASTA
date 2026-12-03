@@ -19,11 +19,11 @@ public:
 
 class ParallelEvaluator final : public BatchEvaluator {
 public:
-    explicit ParallelEvaluator(std::size_t workers);
+    explicit ParallelEvaluator(int workers);
     std::vector<Evaluation> evaluate(std::span<const Scenario> scenarios) const override;
 
 private:
-    std::size_t workers_;
+    int workers_;
 };
 
 }

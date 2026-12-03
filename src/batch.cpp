@@ -1,7 +1,8 @@
 #include "batch.hpp"
 
+#include <QThreadPool>
+#include <QtConcurrentRun>
 #include <algorithm>
-#include <future>
 
 namespace canastas {
 namespace {
@@ -20,14 +21,19 @@ std::vector<Evaluation> SequentialEvaluator::evaluate(std::span<const Scenario> 
     return results;
 }
 
-ParallelEvaluator::ParallelEvaluator(std::size_t workers) : workers_(std::max(std::size_t{1}, workers))
+ParallelEvaluator::ParallelEvaluator(int workers) : workers_(std::max(1, workers))
 {}
 
 std::vector<Evaluation> ParallelEvaluator::evaluate(std::span<const Scenario> scenarios) const
 {
     std::vector<Evaluation> results(scenarios.size());
-    const auto count = std::min(workers_, scenarios.size());
-    std::vector<std::future<void>> tasks;
+    const auto count = std::min(static_cast<std::size_t>(workers_), scenarios.size());
+    if (count == 0)
+        return results;
+
+    QThreadPool pool;
+    pool.setMaxThreadCount(static_cast<int>(count));
+    std::vector<QFuture<void>> tasks;
     tasks.reserve(count);
     std::size_t offset = 0;
     for (std::size_t i = 0; i < count; ++i) {
@@ -35,13 +41,13 @@ std::vector<Evaluation> ParallelEvaluator::evaluate(std::span<const Scenario> sc
         const auto input = scenarios.subspan(offset, size);
         const auto output = std::span(results).subspan(offset, size);
         // Los intervalos son disjuntos y el vector conserva su tamaño hasta la unión.
-        tasks.push_back(std::async(std::launch::async, [input, output] {
+        tasks.push_back(QtConcurrent::run(&pool, [input, output] {
             evaluateRange(input, output);
         }));
         offset += size;
     }
     for (auto& task : tasks)
-        task.get();
+        task.waitForFinished();
     return results;
 }
 

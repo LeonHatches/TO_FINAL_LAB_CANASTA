@@ -5,7 +5,7 @@
 #include <QTextStream>
 #include <algorithm>
 #include <chrono>
-#include <thread>
+#include <QThread>
 
 namespace {
 
@@ -45,7 +45,7 @@ auto median(Times times)
     return times[times.size() / 2];
 }
 
-bool measure(QTextStream& raw, QTextStream& summary, unsigned workers)
+bool measure(QTextStream& raw, QTextStream& summary, int workers)
 {
     const SequentialEvaluator sequential;
     const ParallelEvaluator parallel(workers);
@@ -105,7 +105,7 @@ int main(int argc, char* argv[])
     }
 
     QTextStream raw(&rawFile), summary(&summaryFile);
-    const auto workers = std::clamp(std::thread::hardware_concurrency(), 1U, 4U);
+    const auto workers = std::clamp(QThread::idealThreadCount(), 1, 4);
     if (!measure(raw, summary, workers)) {
         QTextStream(stderr) << "Las estrategias produjeron resultados diferentes.\n";
         return 1;

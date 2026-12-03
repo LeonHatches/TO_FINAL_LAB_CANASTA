@@ -66,8 +66,8 @@ private slots:
 
         const auto recipe = TemplateBuilder{}.quantity(Product::Rice, limit)
             .quantity(Product::Oil, 1).quantity(Product::Pasta, 1).build();
-        const auto big = std::get<Calculation>(calculate({{0, 0, 0}, std::get<BasketTemplate>(recipe), limit}));
         QVERIFY(std::holds_alternative<BasketTemplate>(recipe));
+        const auto big = std::get<Calculation>(calculate({{0, 0, 0}, std::get<BasketTemplate>(recipe), limit}));
         QCOMPARE(big.shortages->at(0), 1'000'000'000'000'000'000LL);
     }
 };

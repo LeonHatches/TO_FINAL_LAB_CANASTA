@@ -6,8 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
-find_package(Threads REQUIRED)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets Concurrent)
 add_library(canastas_model src/model.cpp src/csv_inventory.cpp)
 target_include_directories(canastas_model PUBLIC src)
 target_link_libraries(canastas_model PUBLIC Qt6::Core)
@@ -18,7 +17,7 @@ qt_add_executable(canastas WIN32 src/main.cpp)
 target_link_libraries(canastas PRIVATE canastas_ui)
 
 add_library(canastas_batch src/batch.cpp)
-target_link_libraries(canastas_batch PUBLIC canastas_model Threads::Threads)
+target_link_libraries(canastas_batch PUBLIC canastas_model Qt6::Concurrent)
 add_executable(canastas_bench src/benchmark.cpp)
 target_link_libraries(canastas_bench PRIVATE canastas_batch)
 
