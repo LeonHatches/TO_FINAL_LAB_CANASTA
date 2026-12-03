@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.21)
+project(CanastasSolidarias VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_AUTOMOC ON)
+
+find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
+add_library(canastas_model src/model.cpp)
+target_include_directories(canastas_model PUBLIC src)
+target_link_libraries(canastas_model PUBLIC Qt6::Core)
+
+add_library(canastas_ui src/window.cpp src/controller.cpp)
+target_link_libraries(canastas_ui PUBLIC canastas_model Qt6::Widgets)
+qt_add_executable(canastas WIN32 src/main.cpp)
+target_link_libraries(canastas PRIVATE canastas_ui)
+
+include(CTest)
+if(BUILD_TESTING)
+    find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
+    add_executable(test_model tests/test_model.cpp)
+    target_link_libraries(test_model PRIVATE canastas_model Qt6::Test)
+    add_test(NAME Modelo COMMAND test_model)
+    add_executable(test_window tests/test_window.cpp)
+    target_link_libraries(test_window PRIVATE canastas_ui Qt6::Test)
+    add_test(NAME Interfaz COMMAND test_window)
+endif()
