@@ -1,0 +1,9 @@
+variante,caso,arroz_stock,aceite_stock,fideos_stock,arroz_receta,aceite_receta,fideos_receta,meta,canastas,limitantes,falta_arroz,falta_aceite,falta_fideos
+A,CP-01,24,17,42,1,1,2,20,17,aceite,0,3,0
+B,CP-01,27,19,46,1,1,2,22,19,aceite,0,3,0
+A,CP-02,24,0,42,1,1,2,20,0,aceite,0,20,0
+B,CP-02,27,0,46,1,1,2,22,0,aceite,0,22,0
+A,CP-03,12,12,28,1,1,2,14,12,arroz+aceite,2,2,0
+B,CP-03,14,14,32,1,1,2,16,14,arroz+aceite,2,2,0
+A,CP-05,24,17,42,1,1,2,12,17,aceite,0,0,0
+B,CP-05,27,19,46,1,1,2,14,19,aceite,0,0,0
