@@ -1,0 +1,19 @@
+sequenceDiagram
+actor V as Voluntario
+participant W as Vista · Window
+participant C as Controlador
+participant M as Modelo
+V->>W: Ingresa stock, cantidades y meta
+V->>W: Calcular
+W->>C: Señal clicked
+C->>W: Lee campos
+C->>M: Convierte enteros
+alt Campo inválido
+  C->>W: Muestra mensaje y dirige el foco
+else Campos válidos
+  C->>M: calculate(Scenario)
+  M->>M: Mínimo, empates y faltantes
+  M-->>C: Calculation
+  C->>W: showResult(resultado)
+  W-->>V: Capacidad, limitantes y faltantes
+end

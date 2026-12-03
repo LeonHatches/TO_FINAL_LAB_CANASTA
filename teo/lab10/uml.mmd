@@ -1,0 +1,30 @@
+classDiagram
+direction LR
+class Window {
+  +stock(producto)
+  +recipe(producto)
+  +goal()
+  +showResult(resultado)
+  +showError(mensaje)
+}
+class Controller {
+  -evaluate()
+}
+class Scenario {
+  +stock
+  +recipe
+  +goal opcional
+}
+class Modelo["Modelo (funciones)"] {
+  +parseQuantity(texto)
+  +calculate(escenario)
+}
+class Calculation {
+  +baskets
+  +limiting
+  +shortages opcional
+}
+Controller --> Window : coordina
+Controller ..> Modelo : invoca
+Modelo ..> Scenario : valida
+Modelo ..> Calculation : devuelve
