@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CanastasSolidarias VERSION 0.1.0 LANGUAGES CXX)
+project(CanastasSolidarias VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,7 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
-add_library(canastas_model src/model.cpp)
+add_library(canastas_model src/model.cpp src/csv_inventory.cpp)
 target_include_directories(canastas_model PUBLIC src)
 target_link_libraries(canastas_model PUBLIC Qt6::Core)
 

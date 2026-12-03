@@ -8,6 +8,8 @@
 #include <QStringList>
 #include <QVBoxLayout>
 
+#include <algorithm>
+
 namespace canastas {
 namespace {
 
@@ -87,6 +89,9 @@ Window::Window()
     auto* actions = new QHBoxLayout;
     calculate_ = new QPushButton(QStringLiteral("&Calcular"));
     calculate_->setObjectName(QStringLiteral("calculate"));
+    import_ = new QPushButton(QStringLiteral("Cargar &CSV"));
+    import_->setObjectName(QStringLiteral("importCsv"));
+    actions->addWidget(import_);
     actions->addStretch();
     actions->addWidget(calculate_);
     outer->addLayout(actions);
@@ -120,11 +125,21 @@ Window::Window()
         QPushButton { background: #22523f; color: white; border: 2px solid #22523f;
                       padding: 6px 18px; border-radius: 7px; font-weight: 600; }
         QPushButton:hover { background: #2c624d; }
+        QPushButton#importCsv { background: #ffffff; color: #22523f; border-color: #9ab2a7; }
+        QPushButton#importCsv:hover { background: #e5f0e9; }
         QLabel#resultTitle { font-weight: 600; }
         QLabel#capacity { font-size: 26pt; font-weight: 700; color: #163d30; }
         QLabel#message { background: #f8e6db; color: #7c2d18; padding: 8px; border-radius: 6px; }
     )"));
     stock_[0]->setFocus();
+}
+
+void Window::showImported(const Quantities& stock)
+{
+    for (const auto product : products)
+        this->stock(product).setText(QString::number(stock[index(product)]));
+    clearResult();
+    limiting_->setText(QStringLiteral("Inventario cargado. Revise las entradas y seleccione Calcular."));
 }
 
 void Window::clearResult()
@@ -149,7 +164,12 @@ void Window::showResult(const Calculation& result)
         return;
     }
     QStringList values;
-    for (const auto product : products) {
+    auto orderedProducts = products;
+    const auto& shortages = *result.shortages;
+    std::stable_sort(orderedProducts.begin(), orderedProducts.end(), [&](auto left, auto right) {
+        return shortages[index(left)] > shortages[index(right)];
+    });
+    for (const auto product : orderedProducts) {
         values << QStringLiteral("%1: %2 %3").arg(name(product))
                       .arg(result.shortages->at(index(product))).arg(unit(product));
     }

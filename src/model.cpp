@@ -18,6 +18,11 @@ QString unit(Product product)
     return labels.at(index(product));
 }
 
+bool validQuantity(Quantity value, Quantity minimum)
+{
+    return value >= minimum && value <= limit;
+}
+
 std::optional<Quantity> parseQuantity(const QString& text)
 {
     const auto value = text.trimmed();
@@ -28,24 +33,53 @@ std::optional<Quantity> parseQuantity(const QString& text)
     }
     bool ok = false;
     const auto quantity = value.toLongLong(&ok);
-    if (!ok || quantity > limit)
+    if (!ok || !validQuantity(quantity))
         return std::nullopt;
     return quantity;
 }
 
+TemplateBuilder& TemplateBuilder::quantity(Product product, Quantity quantity)
+{
+    quantities_[index(product)] = quantity;
+    return *this;
+}
+
+Result<BasketTemplate> TemplateBuilder::build() const
+{
+    Quantities recipe{};
+    for (const auto product : products) {
+        const auto i = index(product);
+        if (!quantities_[i] || !validQuantity(*quantities_[i], 1)) {
+            return Error{QStringLiteral("%1 por canasta debe ser un entero entre 1 y 1 000 000 000.")
+                             .arg(name(product))};
+        }
+        recipe[i] = *quantities_[i];
+    }
+    return BasketTemplate(recipe);
+}
+
+BasketTemplate standardTemplate()
+{
+    static const BasketTemplate recipe = [] {
+        TemplateBuilder builder;
+        for (const auto product : products)
+            builder.quantity(product, standardRecipe[index(product)]);
+        return std::get<BasketTemplate>(builder.build());
+    }();
+    return recipe;
+}
+
 Evaluation calculate(const Scenario& scenario)
 {
-    if (scenario.goal && (*scenario.goal < 0 || *scenario.goal > limit))
-        return QStringLiteral("La meta debe estar entre 0 y 1 000 000 000.");
+    if (scenario.goal && !validQuantity(*scenario.goal))
+        return Error{QStringLiteral("La meta debe estar entre 0 y 1 000 000 000.")};
 
     Quantities capacity{};
     for (const auto product : products) {
         const auto i = index(product);
-        if (scenario.stock[i] < 0 || scenario.stock[i] > limit)
-            return QStringLiteral("Stock fuera de rango para %1.").arg(name(product));
-        if (scenario.recipe[i] < 1 || scenario.recipe[i] > limit)
-            return QStringLiteral("Use al menos una unidad de %1 por canasta.").arg(name(product));
-        capacity[i] = scenario.stock[i] / scenario.recipe[i];
+        if (!validQuantity(scenario.stock[i]))
+            return Error{QStringLiteral("Stock fuera de rango para %1.").arg(name(product))};
+        capacity[i] = scenario.stock[i] / scenario.recipe.quantity(product);
     }
 
     Calculation result{std::ranges::min(capacity), {}, std::nullopt};
@@ -58,7 +92,7 @@ Evaluation calculate(const Scenario& scenario)
         if (result.shortages) {
             // Los operandos están acotados y su producto cabe en 64 bits.
             (*result.shortages)[i] = std::max(Quantity{0},
-                *scenario.goal * scenario.recipe[i] - scenario.stock[i]);
+                *scenario.goal * scenario.recipe.quantity(product) - scenario.stock[i]);
         }
     }
     return result;

@@ -21,6 +21,8 @@ public:
     QLineEdit& goal() const { return *goal_; }
     QPushButton& calculateButton() const { return *calculate_; }
 
+    QPushButton& importButton() const { return *import_; }
+    void showImported(const Quantities& stock);
     void showResult(const Calculation& result);
     void showError(const QString& message);
     void clearResult();
@@ -30,6 +32,7 @@ private:
     std::array<QLineEdit*, products.size()> recipe_{};
     QLineEdit* goal_;
     QPushButton* calculate_;
+    QPushButton* import_;
     QLabel* capacity_;
     QLabel* limiting_;
     QLabel* shortages_;

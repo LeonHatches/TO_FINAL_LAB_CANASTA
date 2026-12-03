@@ -1,10 +1,10 @@
 #pragma once
 
-#include <QString>
+#include "result.hpp"
+
 #include <array>
 #include <cstdint>
 #include <optional>
-#include <variant>
 #include <vector>
 
 namespace canastas {
@@ -20,9 +20,30 @@ constexpr std::size_t index(Product product) { return static_cast<std::size_t>(p
 QString name(Product product);
 QString unit(Product product);
 
+class BasketTemplate {
+public:
+    Quantity quantity(Product product) const { return recipe_[index(product)]; }
+
+private:
+    friend class TemplateBuilder;
+    explicit BasketTemplate(Quantities recipe) : recipe_(recipe) {}
+    Quantities recipe_;
+};
+
+class TemplateBuilder {
+public:
+    TemplateBuilder& quantity(Product product, Quantity quantity);
+    Result<BasketTemplate> build() const;
+
+private:
+    std::array<std::optional<Quantity>, products.size()> quantities_{};
+};
+
+BasketTemplate standardTemplate();
+
 struct Scenario {
     Quantities stock;
-    Quantities recipe;
+    BasketTemplate recipe;
     std::optional<Quantity> goal;
 };
 
@@ -30,11 +51,11 @@ struct Calculation {
     Quantity baskets;
     std::vector<Product> limiting;
     std::optional<Quantities> shortages;
-
     bool operator==(const Calculation&) const = default;
 };
 
-using Evaluation = std::variant<Calculation, QString>;
+using Evaluation = Result<Calculation>;
+bool validQuantity(Quantity value, Quantity minimum = 0);
 std::optional<Quantity> parseQuantity(const QString& text);
 Evaluation calculate(const Scenario& scenario);
 
