@@ -1,0 +1,53 @@
+classDiagram
+direction TB
+class Window {
+  +showImported(stock)
+  +showResult(resultado)
+  +showError(mensaje)
+}
+class Controller {
+  +importInventory(ruta)
+  -evaluate()
+}
+class CsvInventoryAdapter {
+  +read(QIODevice) Result
+}
+class TemplateBuilder {
+  +quantity(producto, unidades)
+  +build() Result
+}
+class BasketTemplate {
+  +quantity(producto)
+}
+class Scenario {
+  +stock
+  +recipe
+  +goal opcional
+}
+class Modelo["Modelo de cálculo"] {
+  +calculate(Scenario) Evaluation
+}
+class Calculation {
+  +baskets
+  +limiting
+  +shortages
+}
+class BatchEvaluator {
+  <<interface>>
+  +evaluate(escenarios) Evaluation[]
+}
+class SequentialEvaluator
+class ParallelEvaluator {
+  -workers
+}
+Controller --> Window : coordina
+Controller ..> CsvInventoryAdapter : importa
+Controller ..> TemplateBuilder : configura
+Controller ..> Modelo : calcula
+TemplateBuilder ..> BasketTemplate : construye
+Scenario *-- BasketTemplate : por valor
+Modelo ..> Scenario : recibe
+Modelo ..> Calculation : devuelve
+BatchEvaluator <|-- SequentialEvaluator
+BatchEvaluator <|-- ParallelEvaluator
+BatchEvaluator ..> Modelo : usa reglas

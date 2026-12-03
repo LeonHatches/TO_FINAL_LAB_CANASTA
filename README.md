@@ -1,10 +1,10 @@
 # Canastas Solidarias Arequipa
 
-Calculadora local de una ventana para una campaña simulada. Ingrese bolsas de arroz, botellas de aceite y paquetes de fideos. La plantilla inicial pide una bolsa de arroz, una botella de aceite y dos paquetes de fideos por canasta. Puede editar las tres cantidades. Con stock de 24, 17 y 42, y meta de 20, la ventana debe mostrar 17 canastas completas, aceite como limitante y un faltante de tres botellas. El archivo de pruebas fija los casos antes de ejecutar.
+Calculadora local para una campaña simulada. Ingrese el stock de bolsas de arroz, botellas de aceite y paquetes de fideos. La receta inicial pide una bolsa de arroz, una botella de aceite y dos paquetes de fideos por canasta. Puede editarla. Con stock de 24, 17 y 42, receta de 1, 1 y 2, y meta de 20, aparecen 17 canastas completas, aceite como limitante y tres botellas faltantes.
 
-## Compilación y uso
+## Compilar y ejecutar
 
-Se requiere un compilador C++20, Qt 6.4 o superior con Qt Widgets y Qt Test, CMake 3.21 o superior y un generador compatible, por ejemplo Ninja. Use un kit de Qt y un compilador del mismo entorno. En Windows con MSYS2 UCRT64, ejecute desde su terminal UCRT64 con los paquetes `mingw-w64-ucrt-x86_64-gcc`, `mingw-w64-ucrt-x86_64-qt6-base`, `mingw-w64-ucrt-x86_64-cmake` y `mingw-w64-ucrt-x86_64-ninja`. Para un kit independiente agregue `-DCMAKE_PREFIX_PATH=<raíz del kit Qt>` a la configuración y su directorio de binarios a PATH.
+Se requiere un compilador C++20, Qt 6.4 o superior con Widgets, Concurrent y Test, CMake 3.21 o superior y un generador compatible. Use un kit de Qt y un compilador del mismo entorno. En Windows con MSYS2, abra la terminal UCRT64 con los paquetes de GCC, Qt 6 Base, CMake y Ninja de la familia `mingw-w64-ucrt-x86_64`. Si utiliza un kit independiente, agregue `-DCMAKE_PREFIX_PATH=<raíz del kit Qt>` a la configuración y sus binarios a PATH.
 
 ~~~sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -13,19 +13,35 @@ ctest --test-dir build --output-on-failure
 ./build/canastas
 ~~~
 
-En Windows use `build/canastas.exe` desde la misma terminal. Para construir solo la app, configure con `-DBUILD_TESTING=OFF`. `build` es un árbol de compilación independiente del código fuente.
+En Windows use `build/canastas.exe` desde la misma terminal. Si ejecuta pruebas sin escritorio, establezca `QT_QPA_PLATFORM=offscreen`. Para construir sin pruebas, configure con `-DBUILD_TESTING=OFF`. El árbol `build` queda separado del código fuente. La entrega se verificó en Windows 11 con GCC 15.2.0, Qt 6.12.1, CMake 4.5.1 y Ninja 1.13.2. `teo/lab11/evidencias/entorno.txt` identifica el equipo.
 
-## Estructura
+## Cargar un inventario
 
-- `src/model.*` valida cantidades y calcula capacidad, limitantes y faltantes. Usa enteros de 64 bits y acota cada entrada.
-- `src/window.*` define los controles y presenta los resultados. `src/controller.*` traduce los eventos y coordina el modelo.
-- `tests/` contiene Qt Test para reglas y recorrido de ventana.
-- `teo/lab10/` conserva el protocolo, las pruebas, las figuras y el informe del incremento. Los logs de ese directorio registran las versiones realmente ejecutadas.
+Seleccione **Cargar CSV** y elija un archivo UTF-8 de hasta 4096 bytes. Debe empezar por `producto,stock` y contener exactamente una fila para cada identificador `arroz`, `aceite`, `fideos`. Los productos pueden aparecer en cualquier orden. Use coma como separador y enteros de 0 a 1 000 000 000 para el stock. Se permiten espacios exteriores, saltos CRLF, BOM y filas vacías. El formato de intercambio es de dos columnas sin comillas. La carga sustituye los tres stocks juntos y conserva la receta y la meta. En caso de error se conservan todos los campos.
 
-El cálculo toma el mínimo de los cocientes enteros stock/receta. Se conservan los empates. Cada faltante es la diferencia positiva entre la cantidad de la meta y la cantidad disponible. La meta vacía omite los faltantes y la meta cero produce tres faltantes de cero. Una edición invalida el resultado mostrado hasta el siguiente cálculo.
+La capacidad es el mínimo de los cocientes enteros stock/receta. Se conservan los empates. Cada faltante es la diferencia positiva entre lo requerido por la meta y el stock. La meta vacía omite los faltantes y la meta cero produce tres faltantes de cero. La ventana presenta los faltantes en orden descendente, con empate estable, y requiere calcular de nuevo tras editar entradas.
 
-## Licencia
+## Medir los lotes
 
-MIT para el código, diagramas y material original. Qt mantiene la licencia aplicable a la distribución elegida. Las fuentes bibliográficas, los logotipos institucionales y la plantilla académica conservan su autoría. Los datos de este proyecto son ficticios. No se gestionan datos de beneficiarios.
+~~~sh
+cmake -DBENCHMARK=build/canastas_bench -DOUTPUT_DIR=build/mediciones -P cmake/MedirLotes.cmake
+~~~
 
-Git y las etiquetas de evaluación son locales. La bitácora de cada laboratorio registra el SHA de la versión correspondiente.
+En Windows, defina `-DBENCHMARK=build/canastas_bench.exe`. El script escribe `lotes-muestras.csv` y `lotes-resumen.csv`. Usa los mismos lotes deterministas para ambas estrategias y verifica la equivalencia de resultados en cada par. Los datos originales de esta evaluación están en `teo/lab11/evidencias/`.
+
+## Código y entregas
+
+| Ruta | Contenido |
+|---|---|
+| `src/model.*`, `src/result.hpp` | Reglas de cálculo, Builder y resultado genérico. |
+| `src/csv_inventory.*` | Adapter de un dispositivo CSV a un inventario en memoria. |
+| `src/window.*`, `src/controller.*` | Vista de una ventana y coordinación de cálculo e importación. |
+| `src/batch.*`, `src/benchmark.cpp` | Strategy secuencial/paralela y medición. |
+| `tests/` | Qt Test para modelo, inventario, interfaz y equivalencia. |
+| `teo/lab10/`, `teo/lab11/` | Informes, diagramas, evidencias, trazabilidad y material de exposición. |
+
+Las etiquetas anotadas locales `lab10-v0.1.0` y `lab11-v1.0.0` identifican las versiones funcionales evaluadas. Las bitácoras registran los SHAs y los commits. La revisión de los historiales puede hacerse con `git log --graph --decorate --all`.
+
+## Licencia y datos
+
+Código y material original bajo MIT. Los documentos de terceros, los logotipos institucionales y Qt mantienen las licencias de sus titulares. El repositorio entrega fuentes y referencias bibliográficas. Qt se instala como dependencia del entorno. Los CSV del proyecto contienen únicamente datos ficticios y una plantilla de registro vacía para la evaluación humana.

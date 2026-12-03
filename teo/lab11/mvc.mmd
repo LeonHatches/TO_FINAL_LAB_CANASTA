@@ -1,0 +1,28 @@
+sequenceDiagram
+actor U as Voluntario
+participant V as Vista · Window
+participant C as Controlador
+participant A as Adaptador CSV
+participant M as Modelo
+opt Importar inventario
+  U->>V: Cargar CSV
+  V->>C: Ruta seleccionada
+  C->>A: read(QIODevice)
+  A-->>C: Result del inventario
+  alt Archivo aceptado
+    C->>V: Actualiza los tres stocks
+  else Archivo rechazado
+    C->>V: Muestra error, conserva campos
+  end
+end
+U->>V: Calcular
+V->>C: Evento y valores del formulario
+C->>M: Conversión y Builder
+alt Entrada válida
+  C->>M: calculate(Scenario)
+  M-->>C: Capacidad, empate y faltantes
+  C->>V: Presenta resultado
+  V-->>U: Respuesta y unidades
+else Entrada inválida
+  C->>V: Muestra error y enfoca campo
+end
