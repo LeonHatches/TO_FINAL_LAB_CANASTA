@@ -1,0 +1,21 @@
+[1/21] Automatic MOC for target canastas_model
+[2/21] Building CXX object CMakeFiles/canastas_model.dir/canastas_model_autogen/mocs_compilation.cpp.obj
+[3/21] Building CXX object CMakeFiles/canastas_model.dir/src/model.cpp.obj
+[4/21] Linking CXX static library libcanastas_model.a
+[5/21] Automatic MOC for target canastas_ui
+[6/21] Building CXX object CMakeFiles/canastas_ui.dir/canastas_ui_autogen/mocs_compilation.cpp.obj
+[7/21] Building CXX object CMakeFiles/canastas_ui.dir/src/controller.cpp.obj
+[8/21] Building CXX object CMakeFiles/canastas_ui.dir/src/window.cpp.obj
+[9/21] Linking CXX static library libcanastas_ui.a
+[10/21] Automatic MOC for target canastas
+[11/21] Building CXX object CMakeFiles/canastas.dir/canastas_autogen/mocs_compilation.cpp.obj
+[12/21] Automatic MOC for target test_model
+[13/21] Building CXX object CMakeFiles/test_model.dir/test_model_autogen/mocs_compilation.cpp.obj
+[14/21] Automatic MOC for target test_window
+[15/21] Building CXX object CMakeFiles/test_window.dir/test_window_autogen/mocs_compilation.cpp.obj
+[16/21] Building CXX object CMakeFiles/canastas.dir/src/main.cpp.obj
+[17/21] Linking CXX executable canastas.exe
+[18/21] Building CXX object CMakeFiles/test_model.dir/tests/test_model.cpp.obj
+[19/21] Linking CXX executable test_model.exe
+[20/21] Building CXX object CMakeFiles/test_window.dir/tests/test_window.cpp.obj
+[21/21] Linking CXX executable test_window.exe

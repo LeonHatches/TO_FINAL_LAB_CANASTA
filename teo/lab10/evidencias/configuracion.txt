@@ -1,0 +1,16 @@
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/msys64/ucrt64/bin/g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found WrapVulkanHeaders: C:/Users/ASUS/Documents/ChatGPT/TO LAB - FINAL/.trabajo-canastas/toolchain/ucrt64/include
+-- Configuring done (15.7s)
+-- Generating done (0.5s)
+-- Build files have been written to: C:/Users/ASUS/Documents/ChatGPT/TO LAB - FINAL/.trabajo-canastas/lab10/build

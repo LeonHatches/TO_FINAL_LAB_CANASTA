@@ -1,0 +1,5 @@
+Ejecutable: C:\Users\ASUS\Documents\ChatGPT\TO LAB - FINAL\.trabajo-canastas\lab10\build\canastas.exe
+Inicio: 2026-12-03T08:43:59.5965332-05:00
+Qt QPA: offscreen
+La aplicación permaneció activa durante 1,5 s. Se cerró el proceso de esta ejecución de verificación.
+El recorrido completo se ejecutó en test_window con la misma clase Window y el mismo controlador.
