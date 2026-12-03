@@ -1,11 +1,13 @@
-# Exposición del Laboratorio 10
+# Guion de exposición del Laboratorio 10
 
-| Tiempo | Contenido y acción |
-|---|---|
-| 0:00–0:50 | Presentar la campaña simulada, el voluntario y la necesidad de conocer capacidad y faltantes. Usar Cáritas como contexto regional. Aclarar que la receta y el flujo son supuestos del proyecto. |
-| 0:50–1:45 | Mostrar la matriz de antecedentes. Vincular registros imprecisos, variación de donaciones y retrasos con validación, escenarios y faltantes. Exponer la pregunta y el alcance. |
-| 1:45–2:35 | Explicar la comparación manual frente a app. Mostrar los dos indicadores y cómo se fijó la clave antes de medir. No presentar hipótesis como resultado. |
-| 2:35–3:45 | Desde UML y MVC, seguir el evento del botón hasta el modelo. Explicar por qué la vista no hace divisiones. Presentar Builder y Adapter como candidatos del siguiente incremento. |
-| 3:45–5:25 | Abrir la app. Ingresar 24 bolsas, 17 botellas y 42 paquetes. Confirmar (1, 1, 2) y meta 20. Mostrar 17, aceite limitante y tres botellas faltantes. Cambiar aceite a cero y luego a −1. |
-| 5:25–6:25 | Mostrar el log de CTest y explicar CP-03, el empate, y CP-07, el límite aritmético. Mostrar los commits de las tres ramas y la etiqueta anotada. |
-| 6:25–7:00 | Exponer qué mejoras quedan para Lab 11, incluida carga CSV y evaluación aislada por lotes. Cerrar con las condiciones para medir tiempo y exactitud con personas. |
+| Tiempo | Diapositiva | Contenido y acción |
+|---|---|---|
+| 0:00–0:20 | 1. Portada | Presentar la asignatura, el proyecto y el alcance del incremento. |
+| 0:20–1:00 | 2. Decisión del voluntario | Plantear la pregunta y explicar qué variables cambian por escenario. Identificar el caso como simulación en Arequipa. |
+| 1:00–1:50 | 3. Antecedentes | Elegir dos hallazgos de la matriz y vincularlos con la validación de cantidades y el cálculo de faltantes. |
+| 1:50–2:45 | 4. Método | Explicar la clave previa, el orden alternado, la mediana del tiempo y el criterio de exactitud. |
+| 2:45–3:45 | 5. Capacidad de armado | Calcular los cocientes 24, 17 y 21. Señalar el mínimo y obtener las tres botellas faltantes al comparar con la meta. |
+| 3:45–4:30 | 6. MVC | Seguir el evento del botón hasta el modelo y mostrar cómo regresa el resultado. |
+| 4:30–5:30 | 7. Caso válido | Ejecutar con stock de 24, 17 y 42, receta 1, 1 y 2 y meta 20. Confirmar 17 canastas. |
+| 5:30–6:25 | 8. Validación | Cambiar el aceite a cero y luego a −1. Explicar la diferencia entre un inventario válido sin aceite y un dato fuera de rango. |
+| 6:25–7:00 | 9. Verificación | Mostrar las dos suites aprobadas y la etiqueta local. Mencionar la importación CSV y los lotes como trabajo del siguiente incremento. |
