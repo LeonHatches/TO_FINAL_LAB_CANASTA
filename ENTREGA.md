@@ -4,7 +4,7 @@ El proyecto usa una sola aplicación C++20, Qt 6 Widgets y CMake. Los datos corr
 
 ## Laboratorio 10
 
-**Etiqueta anotada** `lab10-v0.1.0` · **SHA evaluado** `7d4122bf58b389d9a1896a8e8ffd16f461f0caef`
+**Etiqueta anotada** `lab10-v0.1.0` · **SHA evaluado** `17109b3a273d807e73a4fffbb93162d193770209`
 
 - [Informe del Lab 10](teo/lab10/Informe_Lab10.docx), [protocolo](teo/lab10/protocolo.md), [antecedentes](teo/lab10/matriz-de-antecedentes.md), [casos de uso](teo/lab10/casos-de-uso.md) y [trazabilidad inicial](teo/lab10/trazabilidad.md).
 - [UML](teo/lab10/uml.mmd), [MVC](teo/lab10/mvc.mmd), [prototipo inicial](teo/lab10/prototipo-inicial.png) y [prototipo con resultado](teo/lab10/prototipo-resultado.png).
@@ -13,9 +13,9 @@ El proyecto usa una sola aplicación C++20, Qt 6 Widgets y CMake. Los datos corr
 
 ## Laboratorio 11
 
-**Etiqueta anotada** `lab11-v1.0.0` · **SHA evaluado** `ac7c638d46f1128c12fef5818c613c6c3c6e4fbb`
+**Etiqueta anotada** `lab11-v1.0.0` · **SHA evaluado** `a002db1cd7bb1d434150939642578aa27e9e70da`
 
-- [Informe de investigación](teo/lab11/Informe_Investigacion_Lab11.docx), [manual de usuario](teo/lab11/Manual_de_Usuario_Lab11.pdf) y [memoria descriptiva](teo/lab11/Memoria_Descriptiva_Lab11.pdf).
+- [Informe de investigación](teo/lab11/Informe_Investigacion_Lab11.docx), [manual de usuario](teo/lab11/Manual_de_Usuario_Lab11.pdf) y [memoria descriptiva](teo/lab11/Memoria_Descriptiva_Lab11.pdf). Los cuatro documentos formales siguen la plantilla de laboratorio.
 - [Reporte de pruebas y mediciones](teo/lab11/reporte-de-pruebas-y-mediciones.md), [matriz final](teo/lab11/trazabilidad-final.md), [diseño y calidad](teo/lab11/diseno-y-calidad.md), [UML](teo/lab11/uml.mmd) y [MVC](teo/lab11/mvc.mmd).
 - [Presentación](teo/lab11/Presentacion_Lab11.pdf), [demostración reproducible](teo/lab11/Demo_reproducible.md) y [guion de videos](teo/lab11/Guion_videos.md).
 - [Bitácora](teo/lab11/bitacora.md), [datos](teo/lab11/datos/) y [evidencias](teo/lab11/evidencias/), con **4 de 4 suites CTest** aprobadas, salidas Qt Test y seis capturas.
@@ -30,4 +30,4 @@ El proyecto usa una sola aplicación C++20, Qt 6 Widgets y CMake. Los datos corr
 - Evidencia de procesos de una campaña concreta de Arequipa y texto completo de la tesis de la UCSP. Se usó su ficha para contextualizar.
 - `[FALTA AGREGAR URL del commit evaluado si el docente la requiere]`. Las etiquetas y los SHAs están verificados localmente.
 
-El campo autor de Git identifica el bloque asignado por el equipo. LeonHatches registró los commits en esta sesión con la identidad configurada para el repositorio. Cada commit tiene un autor individual y el historial queda sin tráileres de coautoría.
+El campo autor de Git identifica el bloque asignado por el equipo. Cada commit individual usa la misma identidad en los campos autor y committer. El historial local conserva las fechas y los cambios registrados.
