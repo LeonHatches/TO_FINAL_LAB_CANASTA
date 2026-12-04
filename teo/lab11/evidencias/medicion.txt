@@ -1,5 +1,0 @@
-'C:\Users\ASUS\Documents\ChatGPT\TO LAB - FINAL\.trabajo-canastas\lab11\build/canastas_bench.exe' 'C:\Users\ASUS\Documents\ChatGPT\TO LAB - FINAL\Canastas-Solidarias-Arequipa\teo\lab11\evidencias/lotes-muestras.csv' 'C:\Users\ASUS\Documents\ChatGPT\TO LAB - FINAL\Canastas-Solidarias-Arequipa\teo\lab11\evidencias/lotes-resumen.csv'
-16 escenarios | mediana sec. 1400 ns | mediana par. 2813600 ns | equivalentes
-4096 escenarios | mediana sec. 250200 ns | mediana par. 3198100 ns | equivalentes
-131072 escenarios | mediana sec. 8641200 ns | mediana par. 8425300 ns | equivalentes
--- CSV guardados en C:\Users\ASUS\Documents\ChatGPT\TO LAB - FINAL\Canastas-Solidarias-Arequipa\teo\lab11\evidencias

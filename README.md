@@ -13,7 +13,7 @@ ctest --test-dir build --output-on-failure
 ./build/canastas
 ~~~
 
-En Windows use `build/canastas.exe` desde la misma terminal. Si ejecuta pruebas sin escritorio, establezca `QT_QPA_PLATFORM=offscreen`. Para construir sin pruebas, configure con `-DBUILD_TESTING=OFF`. El árbol `build` queda separado del código fuente. La entrega se verificó en Windows 11 con GCC 15.2.0, Qt 6.12.1, CMake 4.5.1 y Ninja 1.13.2. `teo/lab11/evidencias/entorno.txt` identifica el equipo.
+En Windows use `build/canastas.exe` desde la misma terminal. Si ejecuta pruebas sin escritorio, establezca `QT_QPA_PLATFORM=offscreen`. Para construir sin pruebas, configure con `-DBUILD_TESTING=OFF`. El árbol `build` queda separado del código fuente. La entrega se verificó en un Intel Core i5-12500H con Windows 11, GCC 15.2.0, Qt 6.12.1, CMake 4.5.1 y Ninja 1.13.2.
 
 ## Cargar un inventario
 
@@ -38,9 +38,10 @@ En Windows, defina `-DBENCHMARK=build/canastas_bench.exe`. El script escribe `lo
 | `src/window.*`, `src/controller.*` | Vista de una ventana y coordinación de cálculo e importación. |
 | `src/batch.*`, `src/benchmark.cpp` | Strategy secuencial/paralela y medición. |
 | `tests/` | Qt Test para modelo, inventario, interfaz y equivalencia. |
-| `teo/lab10/`, `teo/lab11/` | Informes, diagramas, evidencias, trazabilidad y material de exposición. |
+| `teo/lab10/` | Informe, presentación, diagramas y capturas. |
+| `teo/lab11/` | Informe, manual, memoria descriptiva, presentación, diagramas, capturas y CSV. |
 
-Las etiquetas anotadas locales `lab10-v0.1.0` y `lab11-v1.0.0` identifican las versiones funcionales evaluadas. Las bitácoras registran los SHAs y los commits. La revisión de los historiales puede hacerse con `git log --graph --decorate --all`.
+Las etiquetas anotadas `lab10-v0.1.0` y `lab11-v1.0.0` identifican las versiones evaluadas. Para consultar el commit y su resumen de cambios, use `git show --stat <etiqueta>`. La revisión del historial puede hacerse con `git log --graph --decorate --all`.
 
 ## Licencia y datos
 
